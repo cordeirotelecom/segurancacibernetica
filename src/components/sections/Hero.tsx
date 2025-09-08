@@ -1,7 +1,8 @@
-﻿'use client';
+﻿"use client";
 
-import { Shield, ArrowRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import Link from "next/link";
+import { Shield, CheckCircle, ArrowRight, Phone, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export function Hero() {
   const [isVisible, setIsVisible] = useState(false);
@@ -17,28 +18,25 @@ export function Hero() {
     }
   };
 
-  const stats = [
-    { value: '500+', label: 'Empresas Protegidas' },
-    { value: '15+', label: 'Anos de Experiência' },
-    { value: '99.9%', label: 'Uptime Garantido' }
-  ];
-
   return (
     <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden">
+      {/* Subtle Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0" style={{
-          backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)',
+          backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)`,
           backgroundSize: '40px 40px'
         }}></div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center max-w-5xl mx-auto">
+        <div className="text-center max-w-4xl mx-auto">
+          {/* Professional Badge */}
           <div className={`inline-flex items-center px-6 py-3 bg-slate-800/80 border border-slate-600 rounded-lg text-slate-300 text-sm font-medium mb-8 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             <Shield className="h-4 w-4 mr-2 text-blue-400" />
             Consultoria Especializada em Cibersegurança Corporativa
           </div>
 
+          {/* Professional Heading */}
           <h1 className={`text-4xl md:text-6xl lg:text-7xl font-bold mb-6 transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             <span className="text-white">Proteção</span>{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
@@ -50,45 +48,66 @@ export function Hero() {
             </span>
           </h1>
 
+          {/* Professional Description */}
           <p className={`text-xl md:text-2xl text-slate-400 mb-12 max-w-3xl mx-auto leading-relaxed transition-all duration-1000 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            Especialistas certificados em pentesting, auditorias de segurança e conformidade LGPD. 
-            Proteja sua empresa com soluções profissionais de cibersegurança.
+            Consultoria especializada em <strong className="text-white">pentest</strong>, auditoria de segurança e conformidade regulatória para empresas que levam a sério a proteção de dados.
           </p>
 
-          <div className={`flex flex-col sm:flex-row gap-6 justify-center mb-16 transition-all duration-1000 delay-600 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          {/* Key Benefits */}
+          <div className={`grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 transition-all duration-1000 delay-600 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            <div className="flex items-center justify-center space-x-2 text-slate-300">
+              <CheckCircle className="h-5 w-5 text-green-400" />
+              <span>Certificações ISO 27001</span>
+            </div>
+            <div className="flex items-center justify-center space-x-2 text-slate-300">
+              <CheckCircle className="h-5 w-5 text-green-400" />
+              <span>Conformidade LGPD</span>
+            </div>
+            <div className="flex items-center justify-center space-x-2 text-slate-300">
+              <CheckCircle className="h-5 w-5 text-green-400" />
+              <span>Resposta 24/7</span>
+            </div>
+          </div>
+
+          {/* Professional CTAs */}
+          <div className={`flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 transition-all duration-1000 delay-800 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             <button
               onClick={() => scrollToSection('contact-form')}
-              className="px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-bold rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 shadow-xl hover:shadow-2xl transform hover:scale-105"
+              className="group px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold rounded-lg transition-all duration-300 flex items-center space-x-2 shadow-lg hover:shadow-xl"
             >
-              <span>Solicitar Consulta Gratuita</span>
-              <ArrowRight className="h-5 w-5" />
+              <span>Solicitar Consultoria</span>
+              <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </button>
             
-            <button
-              onClick={() => scrollToSection('services')}
-              className="px-8 py-4 bg-transparent border-2 border-slate-600 text-slate-300 hover:border-blue-500 hover:text-white font-bold rounded-lg transition-all duration-300 flex items-center justify-center space-x-2"
+            <a
+              href="tel:+5511999999999"
+              className="px-8 py-4 border-2 border-slate-600 text-slate-300 hover:border-slate-500 hover:text-white font-semibold rounded-lg transition-all duration-300 flex items-center space-x-2"
             >
-              <span>Ver Serviços</span>
-              <Shield className="h-5 w-5" />
-            </button>
+              <Phone className="h-5 w-5" />
+              <span>(11) 99999-9999</span>
+            </a>
           </div>
 
-          <div className={`grid grid-cols-1 md:grid-cols-3 gap-8 max-w-2xl mx-auto transition-all duration-1000 delay-800 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-3xl lg:text-4xl font-bold text-blue-400 mb-2">{stat.value}</div>
-                <div className="text-slate-400">{stat.label}</div>
-              </div>
-            ))}
+          {/* Professional Stats */}
+          <div className={`grid grid-cols-2 md:grid-cols-4 gap-8 pt-16 border-t border-slate-800 transition-all duration-1000 delay-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-white mb-2">500+</div>
+              <div className="text-slate-400 text-sm">Empresas Atendidas</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-white mb-2">15+</div>
+              <div className="text-slate-400 text-sm">Anos de Experiência</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-white mb-2">99.9%</div>
+              <div className="text-slate-400 text-sm">Uptime Garantido</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-white mb-2">24/7</div>
+              <div className="text-slate-400 text-sm">Suporte Técnico</div>
+            </div>
           </div>
-        </div>
-      </div>
-
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-blue-400 rounded-full flex justify-center">
-          <div className="w-1 h-3 bg-blue-400 rounded-full mt-2 animate-pulse"></div>
         </div>
       </div>
     </section>
   );
-}

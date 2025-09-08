@@ -1,8 +1,8 @@
-import { Hero } from "@/components/sections/Hero";
-import { Services } from "@/components/sections/Services";
-import { Dashboard } from "@/components/sections/Dashboard";
-import ContactForm from "@/components/sections/ContactForm";
-import { CTA } from "@/components/sections/CTA";
+import { Hero } from "@/components/sections/HeroProfessional";
+import { ServicesReal } from "@/components/sections/ServicesReal";
+import { ComplianceCenter } from "@/components/sections/ComplianceCenter";
+import { AboutUs } from "@/components/sections/AboutUs";
+import { ContactReal } from "@/components/sections/ContactReal";
 import { NotificationProvider } from '@/components/ui/notification-system';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 
@@ -12,10 +12,10 @@ export default function Home() {
       <NotificationProvider>
         <main>
           <Hero />
-          <Services />
-          <Dashboard />
-          <ContactForm />
-          <CTA />
+          <ServicesReal />
+          <ComplianceCenter />
+          <AboutUs />
+          <ContactReal />
         </main>
       </NotificationProvider>
     </ThemeProvider>

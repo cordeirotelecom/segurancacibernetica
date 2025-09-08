@@ -1,15 +1,44 @@
 ﻿"use client";
 
 import Link from "next/link";
-import { Shield, CheckCircle, ArrowRight, Phone, Mail } from "lucide-react";
+import { Shield, CheckCircle, ArrowRight, Phone, Mail, Play, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export function Hero() {
   const [isVisible, setIsVisible] = useState(false);
+  const [currentTestimonial, setCurrentTestimonial] = useState(0);
+
+  const testimonials = [
+    {
+      text: "Excelente trabalho! Identificaram vulnerabilidades críticas que nem sabíamos que existiam.",
+      author: "João Silva",
+      role: "CTO, TechCorp",
+      rating: 5
+    },
+    {
+      text: "Profissionais altamente qualificados. Relatórios detalhados e soluções práticas.",
+      author: "Maria Santos",
+      role: "CISO, FinanceGroup",
+      rating: 5
+    },
+    {
+      text: "Resposta rápida em emergências. Salvaram nossa empresa de um ataque ransomware.",
+      author: "Carlos Oliveira",
+      role: "CEO, StartupTech",
+      rating: 5
+    }
+  ];
 
   useEffect(() => {
     setIsVisible(true);
-  }, []);
+    
+    // Auto-rotate testimonials
+    const interval = setInterval(() => {
+      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [testimonials.length]);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);

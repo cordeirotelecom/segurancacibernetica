@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { HeaderSimple } from "@/components/layout/HeaderSimple";
+import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { NotificationProvider } from "@/components/ui/notification-system";
 import { ToastProvider } from "@/components/ui/toast-system";
@@ -27,7 +27,7 @@ export default function RootLayout({
       <body className={`${inter.variable} antialiased bg-slate-900 text-white min-h-screen flex flex-col`}>
         <ToastProvider>
           <NotificationProvider>
-            <HeaderSimple />
+            <Header />
             <main className="flex-1 pt-20">
               {children}
             </main>

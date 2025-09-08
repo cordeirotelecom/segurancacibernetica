@@ -1,4 +1,6 @@
-import { Hero } from "@/components/sections/HeroProfessional";
+"use client";
+
+import { Hero } from "@/components/sections/Hero";
 import { ServicesReal } from "@/components/sections/ServicesReal";
 import { ComplianceCenter } from "@/components/sections/ComplianceCenter";
 import { AboutUs } from "@/components/sections/AboutUs";
@@ -10,13 +12,13 @@ export default function Home() {
   return (
     <ThemeProvider>
       <NotificationProvider>
-        <main>
+        <div>
           <Hero />
           <ServicesReal />
           <ComplianceCenter />
           <AboutUs />
           <ContactReal />
-        </main>
+        </div>
       </NotificationProvider>
     </ThemeProvider>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Shield, AlertTriangle, CheckCircle, Download, Eye, Calendar, Clock, Target } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -16,7 +16,7 @@ interface Vulnerability {
   cvss: number;
 }
 
-export default function Report() {
+function ReportContent() {
   const searchParams = useSearchParams();
   const testId = searchParams.get('id') || 'test-001';
   
@@ -339,5 +339,15 @@ export default function Report() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function Report() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center">
+      <div className="text-white">Carregando relatório...</div>
+    </div>}>
+      <ReportContent />
+    </Suspense>
   );
 }
